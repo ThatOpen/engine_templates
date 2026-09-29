@@ -4,7 +4,11 @@ import * as OBF from "@thatopen/components-front";
 import * as BUI from "@thatopen/ui";
 import * as TEMPLATES from "./ui-templates";
 import { appIcons, CONTENT_GRID_ID } from "./globals";
-import { viewportSettingsTemplate } from "./ui-templates/buttons/viewport-settings";
+import {
+  viewportSettingsTemplate,
+  spacesSettings,
+  setSpacesVisibility,
+} from "./ui-templates/buttons/viewport-settings";
 
 BUI.Manager.init();
 
@@ -188,6 +192,12 @@ fragments.list.onItemSet.add(async ({ value: model }) => {
   };
   world.scene.three.add(model.object);
   await fragments.core.update(true);
+});
+
+// Spaces follow the viewport setting. Models are queried once fully loaded
+fragments.core.onModelLoaded.add(async (model) => {
+  if (spacesSettings.visible) return;
+  await setSpacesVisibility(components, false, [model.modelId]);
 });
 
 // Viewport Layouts
