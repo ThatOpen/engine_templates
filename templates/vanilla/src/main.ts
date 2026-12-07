@@ -18,6 +18,11 @@ BUI.Manager.init();
 
 const components = new OBC.Components();
 
+// The models' engine runs in a worker. Started before the world, which wires
+// selection and frames on demand to it.
+const fragments = components.get(OBC.FragmentsManager);
+fragments.init(workerUrl);
+
 const viewport = BUI.Component.create<BUI.Viewport>(() => {
   return BUI.html`<bim-viewport></bim-viewport>`;
 });
@@ -34,8 +39,6 @@ viewport.addEventListener("resize", () => {
 
 components.init();
 
-const fragments = components.get(OBC.FragmentsManager);
-fragments.init(workerUrl);
 
 world.camera.projection.onChanged.add(() => {
   for (const [_, model] of fragments.list) {
