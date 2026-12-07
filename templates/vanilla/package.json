@@ -25,7 +25,6 @@
     "@thatopen/components-front": "~3.6.0",
     "@thatopen/fragments": "~3.6.0",
     "@thatopen/ui": "~3.4.0",
-    "@thatopen/ui-obc": "~3.4.0",
     "three": "0.185.0",
     "web-ifc": "0.0.81"
   }

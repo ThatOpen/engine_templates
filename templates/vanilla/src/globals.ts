@@ -5,6 +5,7 @@ export const MEDIUM_COLUMN_WIDTH = "25rem";
 
 export const appIcons = {
   ADD: "mdi:plus",
+  DELETE: "mdi:delete",
   SELECT: "solar:cursor-bold",
   CLIPPING: "fluent:cut-16-filled",
   SHOW: "mdi:eye",
