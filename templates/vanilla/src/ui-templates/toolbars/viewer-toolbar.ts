@@ -95,7 +95,7 @@ export const viewerToolbarTemplate: BUI.StatefullComponent<
       target.loading = false;
     };
 
-    focusBtn = BUI.html`<bim-button tooltip-title=${tooltips.FOCUS.TITLE} tooltip-text=${tooltips.FOCUS.TEXT} icon=${appIcons.FOCUS} label="Focus" @click=${onFocus}></bim-button>`;
+    focusBtn = BUI.html`<bim-button icon=${appIcons.FOCUS} label="Focus" @click=${onFocus}><bim-tooltip><bim-label style="font-weight: bold;">${tooltips.FOCUS.TITLE}</bim-label><bim-label style="white-space: normal; width: 14rem;">${tooltips.FOCUS.TEXT}</bim-label></bim-tooltip></bim-button>`;
   }
 
   const onHide = async ({ target }: { target: BUI.Button }) => {
@@ -162,13 +162,13 @@ export const viewerToolbarTemplate: BUI.StatefullComponent<
   return BUI.html`
     <bim-toolbar>
       <bim-toolbar-section label="Visibility" icon=${appIcons.SHOW}>
-        <bim-button tooltip-title=${tooltips.SHOW_ALL.TITLE} tooltip-text=${tooltips.SHOW_ALL.TEXT} icon=${appIcons.SHOW} label="Show All" @click=${onShowAll}></bim-button> 
-        <bim-button tooltip-title=${tooltips.GHOST.TITLE} tooltip-text=${tooltips.GHOST.TEXT} icon=${appIcons.TRANSPARENT} label="Toggle Ghost" @click=${onToggleGhost}></bim-button>
+        <bim-button icon=${appIcons.SHOW} label="Show All" @click=${onShowAll}><bim-tooltip><bim-label style="font-weight: bold;">${tooltips.SHOW_ALL.TITLE}</bim-label><bim-label style="white-space: normal; width: 14rem;">${tooltips.SHOW_ALL.TEXT}</bim-label></bim-tooltip></bim-button> 
+        <bim-button icon=${appIcons.TRANSPARENT} label="Toggle Ghost" @click=${onToggleGhost}><bim-tooltip><bim-label style="font-weight: bold;">${tooltips.GHOST.TITLE}</bim-label><bim-label style="white-space: normal; width: 14rem;">${tooltips.GHOST.TEXT}</bim-label></bim-tooltip></bim-button>
       </bim-toolbar-section> 
       <bim-toolbar-section label="Selection" icon=${appIcons.SELECT}>
         ${focusBtn}
-        <bim-button tooltip-title=${tooltips.HIDE.TITLE} tooltip-text=${tooltips.HIDE.TEXT} icon=${appIcons.HIDE} label="Hide" @click=${onHide}></bim-button> 
-        <bim-button tooltip-title=${tooltips.ISOLATE.TITLE} tooltip-text=${tooltips.ISOLATE.TEXT} icon=${appIcons.ISOLATE} label="Isolate" @click=${onIsolate}></bim-button>
+        <bim-button icon=${appIcons.HIDE} label="Hide" @click=${onHide}><bim-tooltip><bim-label style="font-weight: bold;">${tooltips.HIDE.TITLE}</bim-label><bim-label style="white-space: normal; width: 14rem;">${tooltips.HIDE.TEXT}</bim-label></bim-tooltip></bim-button> 
+        <bim-button icon=${appIcons.ISOLATE} label="Isolate" @click=${onIsolate}><bim-tooltip><bim-label style="font-weight: bold;">${tooltips.ISOLATE.TITLE}</bim-label><bim-label style="white-space: normal; width: 14rem;">${tooltips.ISOLATE.TEXT}</bim-label></bim-tooltip></bim-button>
         <bim-button icon=${appIcons.COLORIZE} label="Colorize">
           <bim-context-menu>
             <div style="display: flex; gap: 0.5rem; width: 10rem;">

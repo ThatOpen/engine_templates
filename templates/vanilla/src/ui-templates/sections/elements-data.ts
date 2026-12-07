@@ -52,7 +52,7 @@ export const elementsDataPanelTemplate: BUI.StatefullComponent<
       <div style="display: flex; gap: 0.375rem;">
         <bim-text-input @input=${search} vertical placeholder="Search..." debounce="200"></bim-text-input>
         <bim-button style="flex: 0;" @click=${toggleExpanded} icon=${appIcons.EXPAND}></bim-button>
-        <bim-button style="flex: 0;" @click=${() => propsTable.downloadData("ElementData", "tsv")} icon=${appIcons.EXPORT} tooltip-title="Export Data" tooltip-text="Export the shown properties to TSV."></bim-button>
+        <bim-button style="flex: 0;" @click=${() => propsTable.downloadData("ElementData", "tsv")} icon=${appIcons.EXPORT}><bim-tooltip><bim-label style="font-weight: bold;">Export Data</bim-label><bim-label style="white-space: normal; width: 14rem;">Export the shown properties to TSV.</bim-label></bim-tooltip></bim-button>
       </div>
       ${propsTable}
     </bim-panel-section> 

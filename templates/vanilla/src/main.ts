@@ -33,7 +33,9 @@ const world = worlds.create<
 world.name = "Main";
 world.scene = new OBC.SimpleScene(components);
 world.scene.setup();
-world.scene.three.background = new THREE.Color(0x1a1d23);
+// No scene background: the deferred pipeline lets the page's own background
+// (the UI theme) show behind the models.
+world.scene.three.background = null;
 
 const viewport = BUI.Component.create<BUI.Viewport>(() => {
   return BUI.html`<bim-viewport></bim-viewport>`;
@@ -74,13 +76,6 @@ postproduction.style = OBF.PostproductionAspect.COLOR_PEN_SHADOWS;
 const fragments = components.get(OBC.FragmentsManager);
 fragments.init(workerUrl);
 
-fragments.core.models.materials.list.onItemSet.add(({ value: material }) => {
-  const isLod = "isLodMaterial" in material && material.isLodMaterial;
-  if (isLod) {
-    world.renderer!.postproduction.basePass.isolatedMaterials.push(material);
-  }
-});
-
 world.camera.projection.onChanged.add(() => {
   for (const [_, model] of fragments.list) {
     model.useCamera(world.camera.three);
@@ -106,7 +101,7 @@ const highlighter = components.get(OBF.Highlighter);
 highlighter.setup({
   world,
   selectMaterialDefinition: {
-    color: new THREE.Color("#bcf124"),
+    color: new THREE.Color("#6528d7"),
     renderedFaces: 1,
     opacity: 1,
     transparent: false,
@@ -180,6 +175,11 @@ fragments.list.onItemSet.add(async ({ value: model }) => {
 
 // Spaces follow the viewport setting. Models are queried once fully loaded
 fragments.core.onModelLoaded.add(async (model) => {
+  // Frame the first model so it is in view as soon as it loads.
+  if (fragments.list.size === 1 && !model.box.isEmpty()) {
+    const sphere = model.box.getBoundingSphere(new THREE.Sphere());
+    await world.camera.controls.fitToSphere(sphere, true);
+  }
   if (spacesSettings.visible) return;
   await setSpacesVisibility(components, false, [model.modelId]);
 });

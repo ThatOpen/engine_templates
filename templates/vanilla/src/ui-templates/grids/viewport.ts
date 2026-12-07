@@ -69,13 +69,13 @@ export const viewportGridTemplate: BUI.StatefullComponent<ViewportGridState> = (
     return BUI.html`
       <bim-toolbar style="align-self: start;" vertical>
         <bim-toolbar-section>
-          <bim-button @click=${onMeasurementsClick} ?active=${areMeasurementsEnabled} label="Measurements" tooltip-title="Measurements" icon=${appIcons.RULER}>
+          <bim-button @click=${onMeasurementsClick} ?active=${areMeasurementsEnabled} label="Measurements" icon=${appIcons.RULER}><bim-tooltip><bim-label style="font-weight: bold;">Measurements</bim-label></bim-tooltip>
             <bim-context-menu>
               <bim-button ?active=${lengthMeasurer.enabled} label="Length" @click=${onLengthMeasurement}></bim-button>
               <bim-button ?active=${areaMeasurer.enabled} label="Area" @click=${onAreaMeasurement}></bim-button>
             </bim-context-menu>
           </bim-button>
-          <bim-button ?active=${clipper.enabled} @click=${onModelSection} label="Section" tooltip-title="Model Section" icon=${appIcons.CLIPPING}></bim-button> 
+          <bim-button ?active=${clipper.enabled} @click=${onModelSection} label="Section" icon=${appIcons.CLIPPING}><bim-tooltip><bim-label style="font-weight: bold;">Model Section</bim-label></bim-tooltip></bim-button> 
         </bim-toolbar-section>
       </bim-toolbar>
     `;
