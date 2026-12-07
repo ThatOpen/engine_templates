@@ -18,7 +18,7 @@ export const gridSidebarTemplate: BUI.StatefullComponent<GridSidebarState> = (
   };
 
   return BUI.html`
-  <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; border-right: 1px solid var(--bim-ui_bg-contrast-40); padding: 0.5rem;">
+  <div style="display: flex; flex-direction: column; justify-content: space-between; align-items: center; border-right: var(--app-border); padding: 0.5rem;">
     <div class="sidebar">
       ${Object.keys(grid.layouts).map((layout) => {
         const layoutIcon = layoutIcons[layout];

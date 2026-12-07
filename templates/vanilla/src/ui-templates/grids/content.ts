@@ -40,6 +40,7 @@ export type ContentGridLayouts = ["Models", "Explorer", "Viewpoints"];
 
 export interface ContentGridState {
   components: OBC.Components;
+  world: OBC.World;
   id: string;
   viewportTemplate: BUI.StatelessComponent;
 }
@@ -47,7 +48,7 @@ export interface ContentGridState {
 export const contentGridTemplate: BUI.StatefullComponent<ContentGridState> = (
   state,
 ) => {
-  const { components } = state;
+  const { components, world } = state;
 
   const onCreated = (e?: Element) => {
     if (!e) return;
@@ -64,7 +65,7 @@ export const contentGridTemplate: BUI.StatefullComponent<ContentGridState> = (
       },
       viewpoints: {
         template: TEMPLATES.viewpointsPanelTemplate,
-        initialState: { components },
+        initialState: { components, world },
       },
       spatialTree: {
         template: TEMPLATES.spatialTreePanelTemplate,

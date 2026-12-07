@@ -5,6 +5,7 @@ import * as BUI from "@thatopen/ui";
 import workerUrl from "@thatopen/fragments/worker?url";
 import * as TEMPLATES from "./ui-templates";
 import { appIcons, CONTENT_GRID_ID } from "./globals";
+import { ACCENT, createWorld, requestRender } from "./world";
 import {
   viewportSettingsTemplate,
   spacesSettings,
@@ -13,65 +14,25 @@ import {
 
 BUI.Manager.init();
 
-// Accent colour: the library's own purple, as in the platform's apps.
-document.documentElement.style.setProperty(
-  "--bim-ui_accent-base",
-  "var(--bim-ui_main-base)",
-);
-
 // Components Setup
 
 const components = new OBC.Components();
-const worlds = components.get(OBC.Worlds);
-
-const world = worlds.create<
-  OBC.SimpleScene,
-  OBC.OrthoPerspectiveCamera,
-  OBF.PostproductionRenderer
->();
-
-world.name = "Main";
-world.scene = new OBC.SimpleScene(components);
-world.scene.setup();
-// No scene background: the deferred pipeline lets the page's own background
-// (the UI theme) show behind the models.
-world.scene.three.background = null;
 
 const viewport = BUI.Component.create<BUI.Viewport>(() => {
   return BUI.html`<bim-viewport></bim-viewport>`;
 });
 
-world.renderer = new OBF.PostproductionRenderer(components, viewport);
-world.camera = new OBC.OrthoPerspectiveCamera(components);
-world.camera.threePersp.near = 0.01;
-world.camera.threePersp.updateProjectionMatrix();
-world.camera.controls.restThreshold = 0.05;
+// The world (WebGPU, frames on demand, lower resolution while moving,
+// selection outline and hover) is set up in world.ts.
+const world = createWorld(components, viewport);
 
-const worldGrid = components.get(OBC.Grids).create(world);
-worldGrid.material.uniforms.uColor.value = new THREE.Color(0x494b50);
-worldGrid.material.uniforms.uSize1.value = 2;
-worldGrid.material.uniforms.uSize2.value = 8;
-
-const resizeWorld = () => {
+viewport.addEventListener("resize", () => {
   world.renderer?.resize();
   world.camera.updateAspect();
-};
-
-viewport.addEventListener("resize", resizeWorld);
-
-world.dynamicAnchor = false;
+  requestRender(world);
+});
 
 components.init();
-
-components.get(OBC.Raycasters).get(world);
-
-// Postproduction: the deferred pipeline with the Color Pen Shadows style,
-// the same look as the library examples. If moving the camera feels slow on
-// your machine, lower the render scale or turn on adaptive resolution.
-const { postproduction } = world.renderer;
-postproduction.enabled = true;
-postproduction.mode = OBF.PostproductionMode.DEFERRED;
-postproduction.style = OBF.PostproductionAspect.COLOR_PEN_SHADOWS;
 
 const fragments = components.get(OBC.FragmentsManager);
 fragments.init(workerUrl);
@@ -97,17 +58,6 @@ await ifcLoader.setup({
   },
 });
 
-const highlighter = components.get(OBF.Highlighter);
-highlighter.setup({
-  world,
-  selectMaterialDefinition: {
-    color: new THREE.Color("#6528d7"),
-    renderedFaces: 1,
-    opacity: 1,
-    transparent: false,
-  },
-});
-
 // Clipper Setup
 const clipper = components.get(OBC.Clipper);
 viewport.ondblclick = () => {
@@ -123,7 +73,7 @@ window.addEventListener("keydown", (event) => {
 // Length Measurement Setup
 const lengthMeasurer = components.get(OBF.LengthMeasurement);
 lengthMeasurer.world = world;
-lengthMeasurer.color = new THREE.Color("#6528d7");
+lengthMeasurer.color = ACCENT;
 
 lengthMeasurer.list.onItemAdded.add((line) => {
   const center = new THREE.Vector3();
@@ -144,7 +94,7 @@ window.addEventListener("keydown", (event) => {
 // Area Measurement Setup
 const areaMeasurer = components.get(OBF.AreaMeasurement);
 areaMeasurer.world = world;
-areaMeasurer.color = new THREE.Color("#6528d7");
+areaMeasurer.color = ACCENT;
 
 areaMeasurer.list.onItemAdded.add((area) => {
   if (!area.boundingBox) return;
@@ -211,6 +161,7 @@ const [contentGrid] = BUI.Component.create<
   TEMPLATES.ContentGridState
 >(TEMPLATES.contentGridTemplate, {
   components,
+  world,
   id: CONTENT_GRID_ID,
   viewportTemplate: viewportCardTemplate,
 });
