@@ -2,6 +2,7 @@ import * as THREE from "three";
 import * as OBC from "@thatopen/components";
 import * as OBF from "@thatopen/components-front";
 import * as BUI from "@thatopen/ui";
+import workerUrl from "@thatopen/fragments/worker?url";
 import * as TEMPLATES from "./ui-templates";
 import { appIcons, CONTENT_GRID_ID } from "./globals";
 import {
@@ -11,6 +12,12 @@ import {
 } from "./ui-templates/buttons/viewport-settings";
 
 BUI.Manager.init();
+
+// Accent colour: the library's own purple, as in the platform's apps.
+document.documentElement.style.setProperty(
+  "--bim-ui_accent-base",
+  "var(--bim-ui_main-base)",
+);
 
 // Components Setup
 
@@ -56,39 +63,16 @@ components.init();
 
 components.get(OBC.Raycasters).get(world);
 
+// Postproduction: the deferred pipeline with the Color Pen Shadows style,
+// the same look as the library examples. If moving the camera feels slow on
+// your machine, lower the render scale or turn on adaptive resolution.
 const { postproduction } = world.renderer;
 postproduction.enabled = true;
-postproduction.style = OBF.PostproductionAspect.COLOR_SHADOWS;
-
-const { aoPass, edgesPass } = world.renderer.postproduction;
-
-edgesPass.color = new THREE.Color(0x494b50);
-
-const aoParameters = {
-  radius: 0.25,
-  distanceExponent: 1,
-  thickness: 1,
-  scale: 1,
-  samples: 16,
-  distanceFallOff: 1,
-  screenSpaceRadius: true,
-};
-
-const pdParameters = {
-  lumaPhi: 10,
-  depthPhi: 2,
-  normalPhi: 3,
-  radius: 4,
-  radiusExponent: 1,
-  rings: 2,
-  samples: 16,
-};
-
-aoPass.updateGtaoMaterial(aoParameters);
-aoPass.updatePdMaterial(pdParameters);
+postproduction.mode = OBF.PostproductionMode.DEFERRED;
+postproduction.style = OBF.PostproductionAspect.COLOR_PEN_SHADOWS;
 
 const fragments = components.get(OBC.FragmentsManager);
-fragments.init("/node_modules/@thatopen/fragments/dist/Worker/worker.mjs");
+fragments.init(workerUrl);
 
 fragments.core.models.materials.list.onItemSet.add(({ value: material }) => {
   const isLod = "isLodMaterial" in material && material.isLodMaterial;
@@ -239,12 +223,12 @@ const setInitialLayout = () => {
     if (Object.keys(contentGrid.layouts).includes(hash)) {
       contentGrid.layout = hash;
     } else {
-      contentGrid.layout = "Viewer";
-      window.location.hash = "Viewer";
+      contentGrid.layout = "Models";
+      window.location.hash = "Models";
     }
   } else {
-    window.location.hash = "Viewer";
-    contentGrid.layout = "Viewer";
+    window.location.hash = "Models";
+    contentGrid.layout = "Models";
   }
 };
 
@@ -255,7 +239,9 @@ contentGrid.addEventListener("layoutchange", () => {
 });
 
 const contentGridIcons: Record<TEMPLATES.ContentGridLayouts[number], string> = {
-  Viewer: appIcons.MODEL,
+  Models: appIcons.MODEL,
+  Explorer: appIcons.TREE,
+  Viewpoints: appIcons.VIEWPOINTS,
 };
 
 // App Grid Setup

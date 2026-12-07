@@ -21,12 +21,12 @@
     "vite": "^7.1.5"
   },
   "dependencies": {
-    "@thatopen/components": "~3.4.0",
-    "@thatopen/components-front": "~3.4.0",
-    "@thatopen/fragments": "~3.4.0",
+    "@thatopen/components": "~3.6.0",
+    "@thatopen/components-front": "~3.6.0",
+    "@thatopen/fragments": "~3.6.0",
     "@thatopen/ui": "~3.4.0",
     "@thatopen/ui-obc": "~3.4.0",
     "three": "0.182.0",
-    "web-ifc": "0.0.77"
+    "web-ifc": "0.0.81"
   }
 }

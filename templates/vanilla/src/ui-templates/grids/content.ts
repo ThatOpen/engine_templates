@@ -21,9 +21,22 @@ type ElementData = {
 
 type Viewpoints = { name: "viewpoints"; state: TEMPLATES.ViewpointsPanelState };
 
-export type ContentGridElements = [Viewer, Models, ElementData, Viewpoints];
+type SpatialTree = {
+  name: "spatialTree";
+  state: TEMPLATES.SpatialTreePanelState;
+};
 
-export type ContentGridLayouts = ["Viewer"];
+export type ContentGridElements = [
+  Viewer,
+  Models,
+  ElementData,
+  Viewpoints,
+  SpatialTree,
+];
+
+// One layout per task, picked from the sidebar: the viewer always on the
+// right, the panels of that task on the left.
+export type ContentGridLayouts = ["Models", "Explorer", "Viewpoints"];
 
 export interface ContentGridState {
   components: OBC.Components;
@@ -53,15 +66,32 @@ export const contentGridTemplate: BUI.StatefullComponent<ContentGridState> = (
         template: TEMPLATES.viewpointsPanelTemplate,
         initialState: { components },
       },
+      spatialTree: {
+        template: TEMPLATES.spatialTreePanelTemplate,
+        initialState: { components },
+      },
       viewer: state.viewportTemplate,
     };
 
     grid.layouts = {
-      Viewer: {
+      Models: {
         template: `
-          "models viewer elementData" 1fr
-          "viewpoints viewer elementData" 1fr
-          /${SMALL_COLUMN_WIDTH} 1fr ${SMALL_COLUMN_WIDTH}
+          "models viewer" 1fr
+          "elementData viewer" 1fr
+          /${SMALL_COLUMN_WIDTH} 1fr
+        `,
+      },
+      Explorer: {
+        template: `
+          "spatialTree viewer" 1fr
+          "elementData viewer" 1fr
+          /${SMALL_COLUMN_WIDTH} 1fr
+        `,
+      },
+      Viewpoints: {
+        template: `
+          "viewpoints viewer" 1fr
+          /${SMALL_COLUMN_WIDTH} 1fr
         `,
       },
     };

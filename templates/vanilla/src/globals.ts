@@ -23,6 +23,8 @@ export const appIcons = {
   RULER: "solar:ruler-bold",
   MODEL: "mage:box-3d-fill",
   LAYOUT: "tabler:layout-filled",
+  TREE: "mdi:file-tree",
+  VIEWPOINTS: "solar:camera-bold",
 };
 
 export const tooltips = {
